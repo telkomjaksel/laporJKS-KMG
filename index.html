@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laporan Gangguan Pelanggan KMG</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark; --bg: #fff5f5; --kartu: #fff; --teks: #1b1f2a; --redup: #5d6373; --merah: #d3121f; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #12141b; --kartu: #1d202b; --teks: #f4f5f8; --redup: #b4b9c8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--teks); font: 500 16px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
+  header { text-align: center; color: #fff; padding: 28px 20px 80px; border-radius: 0 0 50% 50% / 0 0 40px 40px;
+    background: radial-gradient(circle at 85% 10%, #ff5a45 0, transparent 45%), linear-gradient(150deg, #e3182a, #7d0714); }
+  .logo { width: 210px; max-width: 70%; padding: 12px; background: #fff; border-radius: 22px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  h1 { max-width: 420px; margin: 20px auto 8px; font-size: 27px; font-weight: 800; line-height: 1.25; }
+  header p { margin: 0; opacity: .92; }
+  main { max-width: 440px; margin: -46px auto 0; padding: 0 16px 150px; }
+  .langkah { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; padding: 16px;
+    background: var(--kartu); border-radius: 20px; box-shadow: 0 8px 24px rgba(125,7,20,.12); }
+  .ikon { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+    font-size: 26px; background: rgba(211,18,31,.12); }
+  b { display: block; font-weight: 800; }
+  span.ket { color: var(--redup); font-size: 14px; }
+  small { display: block; text-align: center; color: var(--redup); }
+  .bawah { position: fixed; inset: auto 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--kartu); box-shadow: 0 -8px 24px rgba(0,0,0,.1); text-align: center; }
+  button { width: 100%; max-width: 420px; padding: 18px; border: 0; border-radius: 999px; cursor: pointer; color: #fff;
+    background: linear-gradient(90deg, #e3182a, #a50b1a); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
+  #status:not(:empty) { margin: 0 0 10px; color: var(--merah); }
+  .radar { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 48px;
+    background: rgba(125,7,20,.95); color: #fff; }
+  .radar[hidden] { display: none; }
+  .pin { position: relative; font-size: 56px; }
+  .pin i { position: absolute; inset: -20px; border: 3px solid #fff; border-radius: 50%; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin i { animation: ping 2s ease-out infinite; }
+    .pin i + i { animation-delay: 1s; }
+    .logo { animation: melayang 3.5s ease-in-out infinite; }
+    .langkah { animation: naik .6s both; }
+    .langkah:nth-child(2) { animation-delay: .15s; }
+    .langkah:nth-child(3) { animation-delay: .3s; }
+  }
+  @keyframes ping { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+  @keyframes melayang { 50% { transform: translateY(-7px); } }
+  @keyframes naik { from { transform: translateY(26px); opacity: 0; } }
+  /* header versi v3 */
+  header { padding: 32px 20px 72px; border-radius: 0 0 32px 32px;
+    background: repeating-radial-gradient(circle at 50% 90px, transparent 0 69px, rgba(255,255,255,.09) 70px 72px),
+                linear-gradient(160deg, #e01b2b, #8f0a15); }
+  .logo { display: block; width: 240px; max-width: 80%; margin: 0 auto 24px; padding: 14px; border-radius: 18px; box-shadow: none; }
+  h1 { margin: 0 auto; font-size: 28px; }
+  header p { margin-top: 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    header { animation: turun .7s ease-out both; }
+    .logo { animation: muncul .6s .3s both, melayang 3s 1s ease-in-out infinite; }
+    h1, header p { animation: naik .6s .5s both; }
+  }
+  @keyframes turun { from { transform: translateY(-40px); opacity: 0; } }
+  @keyframes muncul { from { transform: scale(.6); opacity: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.png" alt="Lapsung JKP Jakarta Pusat">
+  <h1>Laporan Gangguan Pelanggan KMG</h1>
+  <p>Ada gangguan layanan? Laporkan di sini.</p>
+</header>
+<main>
+  <div class="langkah"><div class="ikon">📍</div><div><b>Berada di lokasi</b><span class="ket">Pastikan Anda di tempat gangguan.</span></div></div>
+  <div class="langkah"><div class="ikon">👆</div><div><b>Izinkan lokasi</b><span class="ket">Tekan tombol lapor, lalu pilih “Izinkan”.</span></div></div>
+  <div class="langkah"><div class="ikon">📝</div><div><b>Isi dan kirim</b><span class="ket">Lengkapi formulir, lalu tekan “Kirim”.</span></div></div>
+  <small>Data dan lokasi Anda digunakan untuk menangani laporan ini.</small>
+</main>
+<div class="bawah">
+  <p id="status" role="status"></p>
+  <button id="tombol">Lapor Gangguan Sekarang</button>
+</div>
+<div class="radar" id="radar" hidden><div class="pin"><i></i><i></i>📍</div><b>Mencari lokasi Anda…</b></div>
+<script>
+  const PREFILL_URL = "TEMPEL_LINK_TERISI_OTOMATIS_FORM_KMG";
+  const tombol = document.getElementById("tombol");
+  const status = document.getElementById("status");
+  const radar = document.getElementById("radar");
+
+  function selesai(pesan) {
+    radar.hidden = true;
+    tombol.disabled = false;
+    status.textContent = pesan;
+  }
+  window.onpageshow = () => selesai("");
+
+  tombol.onclick = () => {
+    if (!navigator.geolocation) return selesai("Browser tidak mendukung lokasi. Buka dengan Chrome atau Safari.");
+    tombol.disabled = true;
+    radar.hidden = false;
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        location.href = PREFILL_URL
+          .replace("-6.111111", p.coords.latitude.toFixed(6))
+          .replace("106.222222", p.coords.longitude.toFixed(6));
+      },
+      (e) => selesai(e.code === 1
+        ? "Izin lokasi ditolak. Aktifkan di pengaturan browser, lalu coba lagi."
+        : "Lokasi belum ditemukan. Nyalakan GPS, lalu coba lagi."),
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+    );
+  };
+</script>
+</body>
+</html>
+
