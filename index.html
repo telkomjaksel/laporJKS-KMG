@@ -1,118 +1,262 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Laporan Gangguan Pelanggan KMG</title>
+<title>Laporan Gangguan IndiHome Jakarta Selatan</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; --bg: #fff5f5; --kartu: #fff; --teks: #1b1f2a; --redup: #5d6373; --merah: #d3121f; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #12141b; --kartu: #1d202b; --teks: #f4f5f8; --redup: #b4b9c8; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--teks); font: 500 16px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
-  header { text-align: center; color: #fff; padding: 28px 20px 80px; border-radius: 0 0 50% 50% / 0 0 40px 40px;
-    background: radial-gradient(circle at 85% 10%, #ff5a45 0, transparent 45%), linear-gradient(150deg, #e3182a, #7d0714); }
-  .logo { width: 210px; max-width: 70%; padding: 12px; background: #fff; border-radius: 22px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
-  h1 { max-width: 420px; margin: 20px auto 8px; font-size: 27px; font-weight: 800; line-height: 1.25; }
-  header p { margin: 0; opacity: .92; }
-  main { max-width: 440px; margin: -46px auto 0; padding: 0 16px 150px; }
-  .langkah { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; padding: 16px;
-    background: var(--kartu); border-radius: 20px; box-shadow: 0 8px 24px rgba(125,7,20,.12); }
-  .ikon { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
-    font-size: 26px; background: rgba(211,18,31,.12); }
-  b { display: block; font-weight: 800; }
-  span.ket { color: var(--redup); font-size: 14px; }
-  small { display: block; text-align: center; color: var(--redup); }
-  .bawah { position: fixed; inset: auto 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
-    background: var(--kartu); box-shadow: 0 -8px 24px rgba(0,0,0,.1); text-align: center; }
-  button { width: 100%; max-width: 420px; padding: 18px; border: 0; border-radius: 999px; cursor: pointer; color: #fff;
-    background: linear-gradient(90deg, #e3182a, #a50b1a); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
-  #status:not(:empty) { margin: 0 0 10px; color: var(--merah); }
-  .radar { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 48px;
-    background: rgba(125,7,20,.95); color: #fff; }
-  .radar[hidden] { display: none; }
-  .pin { position: relative; font-size: 56px; }
-  .pin i { position: absolute; inset: -20px; border: 3px solid #fff; border-radius: 50%; opacity: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .pin i { animation: ping 2s ease-out infinite; }
-    .pin i + i { animation-delay: 1s; }
-    .logo { animation: melayang 3.5s ease-in-out infinite; }
-    .langkah { animation: naik .6s both; }
-    .langkah:nth-child(2) { animation-delay: .15s; }
-    .langkah:nth-child(3) { animation-delay: .3s; }
+  :root { color-scheme: light dark; --bg: #fff5f5; --kartu: #fff; --teks: #1b1f2a; --redup: #5d6373;
+          --garis: #d9dce4; --merah: #d3121f; --hijau: #17934a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12141b; --kartu: #1d202b; --teks: #f4f5f8; --redup: #b4b9c8; --garis: #3a3f4f; }
   }
-  @keyframes ping { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
-  @keyframes melayang { 50% { transform: translateY(-7px); } }
-  @keyframes naik { from { transform: translateY(26px); opacity: 0; } }
-  /* header versi v3 */
-  header { padding: 32px 20px 72px; border-radius: 0 0 32px 32px;
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--teks); font: 500 16px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
+  header { text-align: center; color: #fff; padding: 32px 20px 72px; border-radius: 0 0 32px 32px;
     background: repeating-radial-gradient(circle at 50% 90px, transparent 0 69px, rgba(255,255,255,.09) 70px 72px),
                 linear-gradient(160deg, #e01b2b, #8f0a15); }
-  .logo { display: block; width: 240px; max-width: 80%; margin: 0 auto 24px; padding: 14px; border-radius: 18px; box-shadow: none; }
-  h1 { margin: 0 auto; font-size: 28px; }
-  header p { margin-top: 12px; }
+  .logo { display: block; width: 220px; max-width: 75%; margin: 0 auto 20px; padding: 12px; background: #fff; border-radius: 18px; }
+  h1 { max-width: 440px; margin: 0 auto; font-size: 26px; font-weight: 800; line-height: 1.25; }
+  header p { margin: 10px 0 0; opacity: .92; }
+  main { max-width: 480px; margin: -44px auto 0; padding: 0 16px 150px; }
+  main.hal1 { padding-bottom: 40px; }
+  .kartu { margin-bottom: 14px; padding: 18px; background: var(--kartu); border-radius: 20px; box-shadow: 0 8px 24px rgba(125,7,20,.14); }
+  h2 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
+  label.f { display: block; margin-bottom: 14px; font-weight: 800; font-size: 14px; }
+  label.f .ket { display: block; font-weight: 500; color: var(--redup); font-size: 13px; }
+  input[type=text], input[type=tel], textarea { width: 100%; margin-top: 6px; padding: 13px 14px; color: var(--teks);
+    background: transparent; border: 1.5px solid var(--garis); border-radius: 12px; font: 500 16px "Plus Jakarta Sans", system-ui, sans-serif; }
+  input:focus, textarea:focus { outline: 3px solid rgba(211,18,31,.25); border-color: var(--merah); }
+  textarea { min-height: 92px; resize: vertical; }
+  .err { display: none; margin-top: 4px; color: #d3302f; font-size: 13px; font-weight: 500; }
+  .salah .err { display: block; }
+  .salah input, .salah textarea { border-color: #d3302f; }
+  .pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { display: block; padding: 12px; text-align: center; border: 1.5px solid var(--garis); border-radius: 12px; font-weight: 800; cursor: pointer; }
+  .chip input:checked + span { background: var(--merah); border-color: var(--merah); color: #fff; }
+  .chip input:focus-visible + span { outline: 3px solid rgba(211,18,31,.35); }
+  .tombol2 { width: 100%; padding: 16px; border: 0; border-radius: 999px; color: #fff; cursor: pointer;
+    background: linear-gradient(90deg, #e3182a, #a50b1a); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
+  #infoLokasi { margin: 10px 0 0; font-size: 14px; }
+  #infoLokasi.ok { color: var(--hijau); font-weight: 800; }
+  #infoLokasi.gagal { color: #d3302f; }
+  .jebakan { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+  .bawah { position: fixed; inset: auto 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--kartu); box-shadow: 0 -8px 24px rgba(0,0,0,.12); text-align: center; }
+  #pesan { margin: 0 0 8px; color: #d3302f; font-size: 14px; font-weight: 800; }
+  #pesan:empty { display: none; }
+  #kirim { width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 999px; color: #fff; cursor: pointer;
+    background: linear-gradient(90deg, #e3182a, #a50b1a); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
+  #kirim:disabled { opacity: .6; }
+  .tutup { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 40px;
+    background: rgba(125,7,20,.95); color: #fff; text-align: center; }
+  .tutup[hidden] { display: none; }
+  .pin { position: relative; font-size: 56px; }
+  .pin i { position: absolute; inset: -20px; border: 3px solid #fff; border-radius: 50%; opacity: 0; }
+  #sukses { display: none; max-width: 480px; margin: -44px auto 0; padding: 0 16px 40px; text-align: center; }
+  #sukses .kartu { padding: 28px 20px; }
+  .centang { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: var(--hijau); color: #fff;
+    font-size: 48px; display: grid; place-items: center; }
+  #sukses h2 { margin: 0 0 14px; color: #b3121f; font-size: 22px; }
+  #sukses h3 { margin: 0 0 16px; color: #a50b1a; font-size: 17px; line-height: 1.45; }
+  @media (prefers-color-scheme: dark) { #sukses h2 { color: #ff8a8f; } #sukses h3 { color: #ff8a8f; } }
+  .tiket { display: inline-block; margin: 4px 0 14px; padding: 8px 14px; border: 1.5px dashed var(--garis); border-radius: 10px; font-weight: 800; }
+  footer { margin-top: 18px; color: var(--redup); font-size: 13px; }
   @media (prefers-reduced-motion: no-preference) {
     header { animation: turun .7s ease-out both; }
     .logo { animation: muncul .6s .3s both, melayang 3s 1s ease-in-out infinite; }
-    h1, header p { animation: naik .6s .5s both; }
+    .kartu { animation: naik .5s both; }
+    .pin i { animation: ping 2s ease-out infinite; }
+    .pin i + i { animation-delay: 1s; }
+    .centang { animation: pop .6s .2s cubic-bezier(.2,1.8,.4,1) both; }
   }
   @keyframes turun { from { transform: translateY(-40px); opacity: 0; } }
   @keyframes muncul { from { transform: scale(.6); opacity: 0; } }
+  @keyframes melayang { 50% { transform: translateY(-8px); } }
+  @keyframes naik { from { transform: translateY(24px); opacity: 0; } }
+  @keyframes ping { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+  @keyframes pop { from { transform: scale(0); } }
 </style>
 </head>
 <body>
 <header>
-  <img class="logo" src="logo.jpg?v=3" alt="Logo KMG Jakarta Selatan">
-  <h1>Laporan Gangguan Pelanggan KMG</h1>
-  <p>Ada gangguan layanan? Laporkan di sini.</p>
+  <img class="logo" src="logo.jpg" alt="Logo Laporan Pelanggan KMG Jakarta Selatan" onerror="this.style.display='none'">
+  <h1>Laporan Gangguan IndiHome Jakarta Selatan</h1>
+  <p id="subjudul">Kirim lokasi Anda dulu untuk mulai membuat laporan.</p>
 </header>
-<main>
-  <div class="langkah"><div class="ikon">📍</div><div><b>Berada di lokasi</b><span class="ket">Pastikan Anda di tempat gangguan.</span></div></div>
-  <div class="langkah"><div class="ikon">👆</div><div><b>Izinkan lokasi</b><span class="ket">Tekan tombol lapor, lalu pilih “Izinkan”.</span></div></div>
-  <div class="langkah"><div class="ikon">📝</div><div><b>Isi dan kirim</b><span class="ket">Lengkapi formulir, lalu tekan “Kirim”.</span></div></div>
-  <small>Data dan lokasi Anda digunakan untuk menangani laporan ini.</small>
+
+<main id="isi" class="hal1">
+  <form id="form" novalidate autocomplete="on">
+    <input class="jebakan" id="situs" name="situs" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <section class="kartu">
+      <h2>📍 1. Kirim lokasi</h2>
+      <p style="margin:0 0 12px;color:var(--redup);font-size:14px">Pastikan Anda berada di lokasi gangguan, lalu tekan tombol dan pilih “Izinkan”.</p>
+      <button type="button" class="tombol2" id="btnLokasi">Kirim lokasi</button>
+      <p id="infoLokasi" role="status">Lokasi belum diambil.</p>
+    </section>
+
+    <div id="isiForm" hidden>
+    <section class="kartu">
+      <h2>👤 2. Data pelanggan</h2>
+      <label class="f" id="b-id">ID Pelanggan / ID IndiHome
+        <span class="ket">Pastikan nomor ID-nya benar.</span>
+        <input type="text" id="id" inputmode="numeric" autocomplete="off" maxlength="20">
+        <span class="err">Isi ID dengan angka saja (6–20 digit).</span>
+      </label>
+      <label class="f" id="b-nama">Nama Customer
+        <input type="text" id="nama" autocomplete="name" maxlength="80">
+        <span class="err">Isi nama minimal 3 huruf.</span>
+      </label>
+      <label class="f" id="b-hp">No. HP (WhatsApp)
+        <span class="ket">Pastikan nomor Anda sudah terpasang aplikasi WhatsApp.</span>
+        <input type="tel" id="hp" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="Contoh: 081234567890">
+        <span class="err">Isi nomor HP yang benar, diawali 08 atau 628.</span>
+      </label>
+      <label class="f" id="b-alamat">Alamat Lengkap
+        <span class="ket">Jalan, nomor, RT/RW, kelurahan, dan patokan.</span>
+        <textarea id="alamat" maxlength="300"></textarea>
+        <span class="err">Isi alamat selengkapnya (minimal 10 huruf).</span>
+      </label>
+    </section>
+
+    <section class="kartu">
+      <h2>🛠️ 3. Gangguan</h2>
+      <div class="f" id="b-layanan">
+        <b>Layanan Terganggu</b>
+        <div class="pilihan">
+          <label class="chip"><input type="radio" name="layanan" value="Internet"><span>🌐 Internet</span></label>
+          <label class="chip"><input type="radio" name="layanan" value="Telepon"><span>📞 Telepon</span></label>
+          <label class="chip"><input type="radio" name="layanan" value="TV"><span>📺 TV</span></label>
+          <label class="chip"><input type="radio" name="layanan" value="Semua Layanan"><span>⚠️ Semua Layanan</span></label>
+        </div>
+        <span class="err">Pilih layanan yang terganggu.</span>
+      </div>
+      <label class="f" id="b-keluhan">Keluhan
+        <span class="ket">Contoh: internet mati, lampu modem merah sejak pagi.</span>
+        <textarea id="keluhan" maxlength="500"></textarea>
+        <span class="err">Jelaskan keluhan Anda (minimal 5 huruf).</span>
+      </label>
+    </section>
+    </div>
+  </form>
 </main>
-<div class="bawah">
-  <p id="status" role="status"></p>
-  <button id="tombol">Lapor Gangguan Sekarang</button>
+
+<section id="sukses" aria-live="polite">
+  <div class="kartu">
+    <div class="centang" aria-hidden="true">✓</div>
+    <h2>KELUHAN ANDA TELAH TERSIMPAN !!</h2>
+    <div class="tiket">Nomor laporan: <span id="noTiket">-</span></div>
+    <h3>LAPORAN ANDA TELAH KAMI TERIMA DAN AKAN KAMI TERUSKAN KE REKAN AKSES</h3>
+    <p>MOHON MENUNGGU PETUGAS KAMI MENGHUBUNGI ANDA</p>
+    <p>-----Terima Kasih-----</p>
+    <footer>@agustegar2026</footer>
+  </div>
+</section>
+
+<div class="bawah" id="bawah" hidden>
+  <p id="pesan" role="alert"></p>
+  <button type="button" id="kirim">Kirim Laporan</button>
 </div>
-<div class="radar" id="radar" hidden><div class="pin"><i></i><i></i>📍</div><b>Mencari lokasi Anda…</b></div>
+<div class="tutup" id="radar" hidden><div class="pin"><i></i><i></i>📍</div><b id="teksTutup">Mencari lokasi Anda…</b></div>
+
 <script>
-  const PREFILL_URL = "https://docs.google.com/forms/d/e/1FAIpQLScX5tLowjtFRnfRxvnUfOd4cG4DXO9EpBbVwK1eCxJ-gwNHxA/viewform?usp=pp_url&entry.1501887872=-6.111111&entry.1587540349=106.222222";
-  const tombol = document.getElementById("tombol");
-  const status = document.getElementById("status");
-  const radar = document.getElementById("radar");
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzBAKFNG-niEim6xBWcyY0US1PQBtobMf0ZLjNkGIfUFFmffcMb7yxoNjtj95M8WMth/exec";
 
-  function selesai(pesan) {
-    radar.hidden = true;
-    tombol.disabled = false;
-    status.textContent = pesan;
-  }
-  window.onpageshow = () => selesai("");
+  const $ = (id) => document.getElementById(id);
+  let lokasi = null;
+  let formDibuka = false;
+  let kunci = null;   // dipakai ulang saat mencoba kirim lagi, agar laporan tidak dobel
 
-  tombol.onclick = () => {
-    if (!navigator.geolocation) return selesai("Browser tidak mendukung lokasi. Buka dengan Chrome atau Safari.");
-    tombol.disabled = true;
-    radar.hidden = false;
+  function tutup(tampil, teks) { $("radar").hidden = !tampil; if (teks) $("teksTutup").textContent = teks; }
+
+  function infoLokasi(teks, kelas) { const e = $("infoLokasi"); e.textContent = teks; e.className = kelas || ""; }
+
+  $("btnLokasi").onclick = () => {
+    if (!navigator.geolocation) return infoLokasi("Browser tidak mendukung lokasi. Buka dengan Chrome atau Safari.", "gagal");
+    tutup(true, "Mencari lokasi Anda…");
     navigator.geolocation.getCurrentPosition(
       (p) => {
-        location.href = PREFILL_URL
-          .replace("-6.111111", p.coords.latitude.toFixed(6))
-          .replace("106.222222", p.coords.longitude.toFixed(6));
+        lokasi = { lat: p.coords.latitude, lng: p.coords.longitude };
+        tutup(false);
+        infoLokasi("✓ Lokasi terdeteksi (akurasi ± " + Math.round(p.coords.accuracy) + " m)", "ok");
+        $("btnLokasi").textContent = "Kirim lokasi ulang";
+        $("isiForm").hidden = false; $("bawah").hidden = false;
+        $("isi").classList.remove("hal1");
+        $("subjudul").textContent = "Isi data di bawah. Petugas kami akan menghubungi Anda.";
+        if (!formDibuka) { formDibuka = true; $("isiForm").scrollIntoView({ behavior: "smooth", block: "start" }); }
+        $("pesan").textContent = "";
       },
-      (e) => selesai(e.code === 1
-        ? "Izin lokasi ditolak. Aktifkan di pengaturan browser, lalu coba lagi."
-        : "Lokasi belum ditemukan. Nyalakan GPS, lalu coba lagi."),
+      (e) => {
+        tutup(false);
+        infoLokasi(e.code === 1
+          ? "Izin lokasi ditolak. Aktifkan di pengaturan browser, lalu coba lagi."
+          : "Lokasi belum ditemukan. Nyalakan GPS, lalu coba lagi.", "gagal");
+      },
       { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
     );
   };
+
+  function nilai(id) { return $(id).value.trim(); }
+  function tandai(kotak, salah) { $(kotak).classList.toggle("salah", salah); return !salah; }
+
+  function periksa() {
+    const hp = nilai("hp").replace(/[\s-]/g, "");
+    const hasil = [
+      tandai("b-id", !/^[0-9]{6,20}$/.test(nilai("id").replace(/\s/g, ""))),
+      tandai("b-nama", nilai("nama").length < 3),
+      tandai("b-hp", !/^(62|0)8[0-9]{8,12}$/.test(hp)),
+      tandai("b-alamat", nilai("alamat").length < 10),
+      tandai("b-layanan", !document.querySelector("input[name=layanan]:checked")),
+      tandai("b-keluhan", nilai("keluhan").length < 5)
+    ];
+    return hasil.every(Boolean);
+  }
+
+  $("kirim").onclick = async () => {
+    const tombol = $("kirim"), pesan = $("pesan");
+    pesan.textContent = "";
+    if (!lokasi) { pesan.textContent = "Kirim lokasi Anda dulu (langkah 1)."; $("btnLokasi").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!periksa()) { pesan.textContent = "Periksa kolom yang bertanda merah."; const s = document.querySelector(".salah"); if (s) s.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+    kunci = kunci || (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
+    const data = {
+      jenis: "laporan", kunci: kunci, situs: $("situs").value,
+      id: nilai("id").replace(/\s/g, ""), nama: nilai("nama"), hp: nilai("hp").replace(/[\s-]/g, ""),
+      alamat: nilai("alamat"), keluhan: nilai("keluhan"),
+      layanan: document.querySelector("input[name=layanan]:checked").value,
+      lat: Number(lokasi.lat.toFixed(6)), lng: Number(lokasi.lng.toFixed(6))
+    };
+
+    tombol.disabled = true; tombol.textContent = "Mengirim…"; tutup(true, "Mengirim laporan…");
+    const batas = new AbortController(), timer = setTimeout(() => batas.abort(), 30000);
+    try {
+      // text/plain agar browser tidak meminta pra-pemeriksaan (Apps Script tidak mendukungnya)
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                                          body: JSON.stringify(data), signal: batas.signal });
+      const hasil = await res.json();
+      if (!hasil.ok) throw new Error(hasil.pesan || "Gagal mengirim.");
+      $("noTiket").textContent = hasil.tiket;
+      $("isi").style.display = "none"; $("bawah").style.display = "none";
+      $("sukses").style.display = "block"; window.scrollTo(0, 0);
+      kunci = null;
+    } catch (e) {
+      const dariServer = e && e.message && !/fetch|network|abort|json|unexpected|load failed/i.test(e.message);
+      pesan.textContent = dariServer ? e.message
+        : "Belum bisa memastikan laporan terkirim. Periksa sinyal, lalu tekan Kirim lagi (aman, tidak akan dobel).";
+    } finally {
+      clearTimeout(timer); tutup(false);
+      tombol.disabled = false; tombol.textContent = "Kirim Laporan";
+    }
+  };
+
+  document.querySelectorAll("input, textarea").forEach((el) => el.addEventListener("input", () => {
+    const kotak = el.closest("[id^=b-]"); if (kotak) kotak.classList.remove("salah");
+  }));
 </script>
-<script src="serat-optik.js" data-lebar="480" defer></script>
+<script src="serat-optik.js" data-lebar="520" defer></script>
 </body>
 </html>
-
-
-
-
-
-
