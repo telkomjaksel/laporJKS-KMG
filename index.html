@@ -258,5 +258,120 @@
   }));
 </script>
 <script src="serat-optik.js" data-lebar="520" defer></script>
+<!-- tombol salin nomor laporan -->
+<style>
+.salin-tiket{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:rgba(11,58,102,.1);color:#0b3a66;display:grid;place-items:center;cursor:pointer;padding:0}
+.salin-tiket:active{transform:translateY(-50%) scale(.94)}
+.salin-tiket.ok{background:#17934a;color:#fff}
+.salin-tiket svg{width:22px;height:22px}
+</style>
+<script>
+(function () {
+  var RE_TIKET = /[A-Z]{2,5}-\d{8}-\d{6}(?:-\d+)?/;
+  var SVG = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var IKON_SALIN = '<svg ' + SVG + '><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  var IKON_OK = '<svg ' + SVG + '><polyline points="5 13 9 17 19 7"/></svg>';
+  var sibuk = false;
+
+  function cariKotak() {
+    var semua = document.querySelectorAll('body *');
+    var hasil = null;
+    for (var i = 0; i < semua.length; i++) {
+      var el = semua[i];
+      if (/^(SCRIPT|STYLE|BUTTON|svg)$/i.test(el.tagName)) continue;
+      var t = el.textContent;
+      if (/nomor laporan/i.test(t) && RE_TIKET.test(t)) hasil = el;
+    }
+    return hasil;
+  }
+
+  function salin(teks) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(teks);
+    return new Promise(function (ok, gagal) {
+      var t = document.createElement('textarea');
+      t.value = teks;
+      t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(t);
+      t.select();
+      t.setSelectionRange(0, 99999);
+      try { document.execCommand('copy') ? ok() : gagal(); } catch (e) { gagal(e); }
+      document.body.removeChild(t);
+    });
+  }
+
+  function pasang() {
+    if (sibuk) return;
+    sibuk = true;
+    try {
+      var kotak = cariKotak();
+      if (!kotak || kotak.querySelector('.salin-tiket')) return;
+      kotak.style.position = 'relative';
+      kotak.style.paddingRight = '60px';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'salin-tiket';
+      btn.setAttribute('aria-label', 'Salin nomor laporan');
+      btn.title = 'Salin nomor laporan';
+      btn.innerHTML = IKON_SALIN;
+      btn.onclick = function (e) {
+        e.preventDefault();
+        var m = kotak.textContent.match(RE_TIKET);
+        if (!m) return;
+        salin(m[0]).then(function () {
+          btn.classList.add('ok');
+          btn.innerHTML = IKON_OK;
+          btn.title = 'Tersalin';
+          setTimeout(function () {
+            btn.classList.remove('ok');
+            btn.innerHTML = IKON_SALIN;
+            btn.title = 'Salin nomor laporan';
+          }, 1800);
+        }, function () { prompt('Salin nomor laporan:', m[0]); });
+      };
+      kotak.appendChild(btn);
+    } finally {
+      sibuk = false;
+    }
+  }
+
+  new MutationObserver(pasang).observe(document.body, { childList: true, subtree: true, characterData: true });
+  pasang();
+})();
+</script>
+<!-- warna pesan sukses -->
+<style>
+.pesan-tunggu{color:#d3121f!important;font-weight:800!important;font-size:1.06em!important;letter-spacing:.02em!important}
+.pesan-terimakasih{color:#17934a!important;font-weight:700!important;letter-spacing:.04em!important}
+.pesan-kredit{color:#5d6373!important;font-size:13.5px!important;font-weight:600!important;letter-spacing:.03em!important}
+@media (prefers-color-scheme: dark){
+  .pesan-tunggu{color:#ff6b6b!important}
+  .pesan-terimakasih{color:#4ade80!important}
+  .pesan-kredit{color:#b4b9c8!important}
+}
+</style>
+<script>
+(function () {
+  var PETA = [
+    [/^mohon menunggu petugas kami menghubungi anda$/i, 'pesan-tunggu'],
+    [/^-+\s*terima kasih\s*-+$/i, 'pesan-terimakasih'],
+    [/^@agustegar2026$/i, 'pesan-kredit']
+  ];
+  function tandai() {
+    var semua = document.querySelectorAll('body *');
+    for (var i = 0; i < semua.length; i++) {
+      var el = semua[i];
+      if (/^(SCRIPT|STYLE)$/i.test(el.tagName)) continue;
+      var t = el.textContent.replace(/\s+/g, ' ').trim();
+      for (var k = 0; k < PETA.length; k++) {
+        if (PETA[k][0].test(t)) el.classList.add(PETA[k][1]);
+      }
+    }
+  }
+  tandai();
+  document.addEventListener('DOMContentLoaded', tandai);
+  new MutationObserver(tandai).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
